@@ -127,11 +127,39 @@
   history.scrollRestoration = 'manual';
   scrollTo(0, 0);
   card.inert = true;
+  // music: begins with the tap on the seal, stops whenever the guest leaves the page
+  const song = document.getElementById('song'), music = document.getElementById('music');
+  let wanted = false, swell = 0;
+  if (DETAILS.music) song.src = DETAILS.music;
+  const show = () => {
+    music.classList.toggle('on', !song.paused);
+    music.setAttribute('aria-label', wanted ? 'Turn music off' : 'Turn music on');
+  };
+  const tune = (away = document.hidden) => {
+    if (!DETAILS.music) return;
+    clearInterval(swell);
+    if (!wanted || away) { song.pause(); show(); return; }
+    song.volume = 0;
+    swell = setInterval(() => {
+      song.volume = Math.min(.7, song.volume + .035);
+      if (song.volume >= .7) clearInterval(swell);
+    }, 90);
+    song.play().then(() => { if (!wanted || document.hidden) song.pause(); show(); })
+      .catch(e => { if (e.name !== 'AbortError') wanted = false; show(); });
+  };
+  song.addEventListener('play', show);
+  song.addEventListener('pause', show);
+  music.addEventListener('click', () => { wanted = song.paused; tune(); });
+  document.addEventListener('visibilitychange', () => tune());
+  addEventListener('pagehide', () => tune(true));
+  addEventListener('pageshow', () => tune());
+
   const open = () => {
     if (cover.classList.contains('open')) return;
     cover.classList.add('open');
     body.classList.remove('shut');
     card.inert = false;
+    if (DETAILS.music) { music.hidden = false; wanted = true; tune(); }
     setTimeout(() => cover.remove(), calm ? 50 : 2800);
   };
   cover.addEventListener('click', open);

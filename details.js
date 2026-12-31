@@ -18,6 +18,9 @@ const DETAILS = {
   venue: "The Garden Pavilion",
   venueAddress: "Lake View Road, Kottayam",
 
+  // Background music. Leave it as "" for no music.
+  music: "assets/digi.mp3",
+
   // Put your photos in assets/gallery and list them here. Upright photos (3:4) fit best.
   gallery: [
     { src: "assets/gallery/1.webp", alt: "Bride and groom with their heads together" },
