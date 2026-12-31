@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Wedding invitation</title>
+<meta name="claude:search" content="A mobile wedding invitation for a Christian church wedding. Tap the wax seal to open embossed ivory doors, then scroll through the couple's names, their families, the date, the church, the reception, a photo slideshow that plays by itself and a closing blessing. Ivory, satin and gold with white flowers. Also called a digital wedding card or e-invite.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#e2d2c3">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Pinyon+Script&display=swap">
+<link rel="preload" as="image" href="assets/door-left.webp">
+<link rel="preload" as="image" href="assets/door-right.webp">
+<link rel="stylesheet" href="style.css">
+<noscript><style>.cover{display:none}</style></noscript>
+</head>
+<body class="shut">
+
+<button class="cover" id="cover" aria-label="Open the invitation">
+  <span class="stage">
+    <span class="door left"><img src="assets/door-left.webp" alt=""><b class="script" data-t="groom"></b><img class="seal" src="assets/seal.webp" alt=""></span>
+    <span class="door right"><img src="assets/door-right.webp" alt=""><b class="script" data-t="bride"></b></span>
+    <span class="hint">Tap the seal to open</span>
+  </span>
+</button>
+
+<main class="card" id="card">
+  <div class="petals" id="petals" aria-hidden="true"></div>
+
+  <section class="hero">
+    <img class="top" data-d=".22" src="assets/hero-top.webp" alt="">
+    <div class="scene" data-d="-.05">
+      <img src="assets/hero-bottom.webp" alt="Bride and groom standing together among white lilies, with a church, a candle and a Bible beside them">
+      <i class="flame"></i>
+    </div>
+    <div class="words" data-d=".12">
+      <img class="cross" src="assets/cross.webp" alt="">
+      <p class="lead">The wedding of</p>
+      <h1 class="script foil"><span data-t="groom"></span><em>&amp;</em><span data-t="bride"></span></h1>
+    </div>
+  </section>
+
+  <section class="silk">
+    <img class="fill" data-in="0 12 1.12 0" src="assets/silk.webp" alt="">
+    <div class="words">
+      <img class="rings rise" src="assets/rings.webp" alt="">
+      <p class="lead rise">Together with their parents</p>
+      <p class="parents rise" data-t="groomParents"></p>
+      <p class="script and rise">and</p>
+      <p class="parents rise" data-t="brideParents"></p>
+      <p class="ask rise">they request the honour of your presence as they are joined in</p>
+      <h2 class="script foil write">Holy Matrimony</h2>
+    </div>
+  </section>
+
+  <section class="satin">
+    <img class="fill half-l" data-in="-34 0 1.08 0" src="assets/satin.webp" alt="">
+    <img class="fill half-r" data-in="34 0 1.08 0" src="assets/satin.webp" alt="">
+    <div class="stars" id="stars" aria-hidden="true"></div>
+    <div class="words">
+      <p class="lead rise">Save the date</p>
+      <p class="weekday rise"><span data-t="weekday"></span></p>
+      <p class="day rise" id="day"></p>
+      <p class="script month write" data-t="month"></p>
+      <p class="year rise"><span data-t="year"></span></p>
+      <div class="week rise" id="week" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <section class="church">
+    <div class="words">
+      <h2 class="script foil write">The Ceremony</h2>
+      <p class="time rise" data-t="ceremonyTime"></p>
+      <p class="place rise" data-t="church"></p>
+      <p class="rise" data-t="churchAddress"></p>
+      <a class="go rise" data-map="church" target="_blank" rel="noopener">Directions to the church</a>
+    </div>
+    <div class="ground">
+      <i class="rays"></i>
+      <img class="building" data-in="0 16 .86 0" src="assets/church.webp" alt="White church with three gold-tipped towers">
+      <img class="rose l" data-in="40 14 .9 14" src="assets/corner.webp" alt="">
+      <img class="rose r" data-in="40 14 .9 14" src="assets/corner.webp" alt="">
+    </div>
+  </section>
+
+  <section class="after">
+    <div class="garland">
+      <img class="blooms" data-in="-40 10 .9 -16" src="assets/blooms.webp" alt="">
+      <img class="blooms flip" data-in="-40 10 .9 -16" src="assets/blooms.webp" alt="">
+    </div>
+    <div class="words">
+      <h2 class="script foil write">The Reception</h2>
+      <p class="time rise" data-t="receptionTime"></p>
+      <p class="place rise" data-t="venue"></p>
+      <p class="rise" data-t="venueAddress"></p>
+      <a class="go rise" data-map="venue" target="_blank" rel="noopener">Directions to the reception</a>
+    </div>
+  </section>
+
+  <section class="gallery" aria-labelledby="gh">
+    <h2 class="script foil write" id="gh">Our Moments</h2>
+    <div class="show">
+      <div class="reel" id="reel" tabindex="0" role="group" aria-roledescription="carousel" aria-label="Photo gallery"></div>
+      <i class="arch"></i>
+      <img class="spray a" data-in="-30 -10 .9 -14" src="assets/corner.webp" alt="">
+      <img class="spray b" data-in="30 10 .9 14" src="assets/corner.webp" alt="">
+    </div>
+    <div class="dots" id="dots" aria-hidden="true"></div>
+    <div class="turn rise">
+      <button id="prev" aria-label="Previous photo"><svg viewBox="0 0 24 24"><path d="M15 4 7 12l8 8"/></svg></button>
+      <button id="play" aria-label="Pause slideshow"><svg viewBox="0 0 24 24"><path class="pause" d="M9 5v14M15 5v14"/><path class="start" d="M8 5l11 7-11 7z"/></svg></button>
+      <button id="next" aria-label="Next photo"><svg viewBox="0 0 24 24"><path d="m9 4 8 8-8 8"/></svg></button>
+    </div>
+  </section>
+
+  <section class="close">
+    <div class="words">
+      <blockquote class="rise">What therefore God hath joined together, let not man put asunder.</blockquote>
+      <p class="rise">Mark 10:9</p>
+      <p class="script foil sign write"><span data-t="groom"></span> &amp; <span data-t="bride"></span></p>
+    </div>
+    <div class="pair">
+      <img class="corner" data-in="40 12 .9 10" src="assets/corner.webp" alt="">
+      <img class="couple" data-in="-26 6 .96 0" src="assets/couple.webp" alt="Groom and bride looking at each other, the bride holding a bouquet of white roses">
+    </div>
+  </section>
+</main>
+
+<script src="details.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
